@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Dados privados (PII) isolados do usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "email", "createdAt", "updatedAt"]
+    },
+    "CommunityProfile": {
+      "title": "CommunityProfile",
+      "description": "Perfil publico (sem PII) da Comunidade Digital sincronizado permanentemente.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-z0-9._\\-]+$" },
+        "bio": { "type": "string", "maxLength": 400 },
+        "roleTag": { "type": "string", "maxLength": 60 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "location": { "type": "string", "maxLength": 80 },
+        "pinnedNote": { "type": "string", "maxLength": 220 },
+        "avatarUrl": { "type": "string", "maxLength": 220000 },
+        "coverImageUrl": { "type": "string", "maxLength": 300000 },
+        "coverHex": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "youtubeUrl": { "type": "string", "maxLength": 240 },
+        "skills": { "type": "array", "description": "Lista limitada de ate 6 habilidades" },
+        "profileTheme": { "type": "string", "enum": ["classic", "ocean", "dark_pro", "sunset"] },
+        "verified": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["gratuito", "plus", "premium", "digital_pro"] },
+        "isPrivate": { "type": "boolean" },
+        "allowMessagesFrom": { "type": "string", "enum": ["everyone", "followers", "nobody"] },
+        "allowComments": { "type": "boolean" },
+        "showActiveStatus": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "profileId",
+        "ownerUid",
+        "userId",
+        "name",
+        "handle",
+        "bio",
+        "coverHex",
+        "profileTheme",
+        "verified",
+        "plan",
+        "isPrivate",
+        "allowMessagesFrom",
+        "allowComments",
+        "showActiveStatus",
+        "followersCount",
+        "followingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Metadados permanentes de publicacoes e Shorts (sem video binario embutido).",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorHandle": { "type": "string", "maxLength": 40 },
+        "authorAvatar": { "type": "string", "maxLength": 220000 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "audioSource": { "type": "string", "enum": ["original", "spotify", "youtube_music"] },
+        "audioUrl": { "type": "string", "maxLength": 400 },
+        "audioEmbedId": { "type": "string", "maxLength": 120 },
+        "audioEmbedKind": { "type": "string", "enum": ["track", "album", "playlist", "episode", "video"] },
+        "audioTitle": { "type": "string", "maxLength": 120 },
+        "audioArtist": { "type": "string", "maxLength": 120 },
+        "muteOriginalVideo": { "type": "boolean" },
+        "location": { "type": "string", "maxLength": 60 },
+        "tags": { "type": "array", "description": "Lista limitada de ate 6 hashtags" },
+        "previewImage": { "type": "string", "maxLength": 300000 },
+        "visualEffect": { "type": "string", "maxLength": 40 },
+        "featured": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId",
+        "ownerUid",
+        "authorId",
+        "authorName",
+        "title",
+        "description",
+        "category",
+        "kind",
+        "mediaType",
+        "isPublic",
+        "featured",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Registro individual de DigiLove em uma publicacao.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comentario em uma publicacao ou Short.",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorHandle": { "type": "string", "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commentId", "ownerUid", "postId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "ProfileFollower": {
+      "title": "ProfileFollower",
+      "description": "Relacao de seguidor de um perfil.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "profileId", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Registro de administrador/criador autorizado.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grantedAt"]
+    },
+    "CommunityStory": {
+      "title": "CommunityStory",
+      "description": "Story Digital com expiracao automatica de 24 horas e figurinhas interativas.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorHandle": { "type": "string", "maxLength": 40 },
+        "authorAvatar": { "type": "string", "maxLength": 220000 },
+        "authorVerified": { "type": "boolean" },
+        "mediaType": { "type": "string", "enum": ["image", "video", "text"] },
+        "mediaUrl": { "type": "string", "maxLength": 300000 },
+        "textOverlay": { "type": "string", "maxLength": 280 },
+        "bgGradient": { "type": "string", "maxLength": 60 },
+        "visualEffect": { "type": "string", "maxLength": 40 },
+        "audioSource": { "type": "string", "enum": ["original", "spotify", "youtube_music"] },
+        "audioUrl": { "type": "string", "maxLength": 400 },
+        "audioEmbedId": { "type": "string", "maxLength": 120 },
+        "audioEmbedKind": { "type": "string", "enum": ["track", "album", "playlist", "episode", "video"] },
+        "audioTitle": { "type": "string", "maxLength": 120 },
+        "muteOriginalVideo": { "type": "boolean" },
+        "stickerEmoji": { "type": "string", "maxLength": 24 },
+        "pollQuestion": { "type": "string", "maxLength": 140 },
+        "pollOptA": { "type": "string", "maxLength": 60 },
+        "pollOptB": { "type": "string", "maxLength": 60 },
+        "pollVotesA": { "type": "integer" },
+        "pollVotesB": { "type": "integer" },
+        "questionPrompt": { "type": "string", "maxLength": 140 },
+        "countdownTitle": { "type": "string", "maxLength": 80 },
+        "countdownTargetIso": { "type": "string", "maxLength": 60 },
+        "durationSec": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storyId",
+        "ownerUid",
+        "authorId",
+        "authorName",
+        "mediaType",
+        "durationSec",
+        "isPublic",
+        "likesCount",
+        "viewsCount",
+        "createdAt",
+        "expiresAt",
+        "updatedAt"
+      ]
+    },
+    "StoryHighlight": {
+      "title": "StoryHighlight",
+      "description": "Destaques permanentes salvos no perfil a partir dos Stories Digitais.",
+      "type": "object",
+      "properties": {
+        "highlightId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "coverUrl": { "type": "string", "maxLength": 300000 },
+        "storyIds": { "type": "array", "description": "Ate 30 IDs de Stories vinculados" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["highlightId", "ownerUid", "profileId", "title", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Dados privados (email, whatsapp) estritamente isolados por proprietario."
+    },
+    "/communityProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/CommunityProfile" },
+      "description": "Perfis publicos sincronizados dos Grupos Digitais."
+    },
+    "/communityProfiles/{profileId}/followers/{followerUid}": {
+      "schema": { "$ref": "#/entities/ProfileFollower" },
+      "description": "Seguidores de cada perfil em subcolecao escalavel."
+    },
+    "/communityProfiles/{profileId}/highlights/{highlightId}": {
+      "schema": { "$ref": "#/entities/StoryHighlight" },
+      "description": "Destaques permanentes de Stories Digitais vinculados ao perfil."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Metadados de publicacoes e Shorts com vinculo Spotify/YouTube Music."
+    },
+    "/communityPosts/{postId}/likes/{likeUid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "DigiLoves por usuario em subcolecao escalavel."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comentarios por publicacao em subcolecao escalavel."
+    },
+    "/communityStories/{storyId}": {
+      "schema": { "$ref": "#/entities/CommunityStory" },
+      "description": "Stories Digitais de 24 horas sincronizados entre sessoes e dispositivos."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Lista confiavel de criadores/administradores."
+    }
+  }
+}

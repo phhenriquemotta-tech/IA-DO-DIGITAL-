@@ -1,0 +1,11 @@
+{
+  "name": "I.A DO DIGITAL ",
+  "description": "A i.a exclusiva da marca PH DIGITAL ARTES E O SEGMENTO PH PROMPT ",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "sessionSecret": "2f2a196062400f4f06e149c0e8fcfab72ac64bfde511f822e8dd7d3060014f41",
+  "creatorSalt": "2d1ef563951398e29f3210c5055be7ad",
+  "creatorHash": "140d1749d51cd8db51d9587f030f6b2c20ad25c508e2b567f50d8a5d7af653b20efb9a11134deaaaf9c00678e6c87ddfcebb99b93ead58b163ed2d0ccee8a6e6",
+  "users": [
+    {
+      "id": "usr-e49ec0a1-0bc",
+      "name": "Pedro Henrique",
+      "email": "ph.henriquemotta@gmail.com",
+      "passwordHash": "fa44d65f32508a59cda552892a4f3a8d11658a93e85cf94e25e3b1744d33a0965518f481c2f82d0da9fbd569aff8e67336eedb6d5b86e8278d390201c5369ea3",
+      "passwordSalt": "287da85c4087aeb0fc3874e3000b0dea",
+      "plan": "gratuito",
+      "planActivatedAt": "2026-12-25T16:02:40.973Z",
+      "planExpiresAt": null,
+      "estudoDigitalExpiresAt": null,
+      "usageMonth": "2026-12",
+      "usageCounts": {
+        "images": 0,
+        "videos": 0,
+        "ebooks": 0
+      },
+      "paymentHistory": [],
+      "createdAt": "2026-12-25T16:02:40.973Z"
+    },
+    {
+      "id": "official-ia-digital",
+      "name": "A I.A DO DIGITAL Oficial",
+      "email": "oficial@iadodigital.local",
+      "passwordSalt": "d56aa6d91a43fecf9c17aa689206a51c",
+      "passwordHash": "716aad55adb7131c0581c30945b8935c5f83645d30c06be79cfa360d29fbd16f19c11e6687e53b88ac89c89c3632cbb0152b8181777e33c8baf9ee806f8c1e14",
+      "plan": "digital_pro",
+      "planActivatedAt": "2026-12-25T16:39:51.432Z",
+      "planExpiresAt": null,
+      "estudoDigitalExpiresAt": null,
+      "paymentHistory": [],
+      "createdAt": "2026-12-25T16:39:51.432Z"
+    }
+  ],
+  "codes": [],
+  "communityProfiles": [
+    {
+      "userId": "usr-e49ec0a1-0bc",
+      "name": "Pedro Henrique",
+      "handle": "ph.henriquemotta",
+      "bio": "Criador e fundador da PH DIGITAL ARTES e do segmento PH PROMPT. Desenvolvedor da plataforma A I.A DO DIGITAL.",
+      "roleTag": "Fundador & Criador",
+      "location": "Brasil",
+      "whatsappNumber": "+55 21 98637-7749",
+      "skills": [
+        "PH Digital Artes",
+        "PH Prompt",
+        "Design Digital",
+        "Inteligência Artificial"
+      ],
+      "profileTheme": "ocean",
+      "coverHex": "#0b3ba8",
+      "verified": true,
+      "plan": "gratuito",
+      "followers": [],
+      "following": [],
+      "privacy": {
+        "isPrivate": false,
+        "allowMessagesFrom": "everyone",
+        "allowComments": true,
+        "showActiveStatus": true
+      },
+      "createdAt": "2026-12-25T16:02:52.962Z",
+      "updatedAt": "2026-12-25T17:34:00.000Z"
+    },
+    {
+      "userId": "official-ia-digital",
+      "name": "A I.A DO DIGITAL Oficial",
+      "handle": "iadodigital",
+      "bio": "Perfil oficial da plataforma A I.A DO DIGITAL · PH DIGITAL ARTES & PH PROMPT. Envie mensagens no DigiChat e compartilhe suas criações!",
+      "roleTag": "Canal Oficial",
+      "location": "Brasil",
+      "whatsappNumber": "+55 21 98637-7749",
+      "skills": [
+        "Design IA",
+        "PH Digital Artes",
+        "PH Prompt",
+        "Suporte DigiChat"
+      ],
+      "profileTheme": "ocean",
+      "coverHex": "#0b3ba8",
+      "verified": true,
+      "plan": "digital_pro",
+      "followers": [],
+      "following": [],
+      "privacy": {
+        "isPrivate": false,
+        "allowMessagesFrom": "everyone",
+        "allowComments": true,
+        "showActiveStatus": true
+      },
+      "createdAt": "2026-12-25T16:39:51.433Z",
+      "updatedAt": "2026-12-25T16:39:51.433Z"
+    }
+  ],
+  "communityPosts": [],
+  "communityMessages": [],
+  "communityNotifications": [],
+  "errorLogs": [],
+  "toolSettings": {
+    "image": true,
+    "video": true,
+    "ebook": true,
+    "music": true,
+    "sites": true,
+    "ai_central": true,
+    "tools_central": true,
+    "estudo": true,
+    "community": true
+  }
+}

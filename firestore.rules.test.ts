@@ -1,0 +1,100 @@
+/**
+ * Firestore Security Rules — Dirty Dozen Test Matrix Specification
+ * Run with @firebase/rules-unit-testing against the Firebase Local Emulator:
+ *   npx firebase emulators:exec --only firestore "npx vitest run firestore.rules.test.ts"
+ */
+export const DIRTY_DOZEN_CASES = [
+  {
+    id: 1,
+    name: "Identity Spoofing on Post Create",
+    path: "/communityPosts/post-1",
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+    payload: { ownerUid: "user-B", authorId: "user-B", title: "Fake" },
+  },
+  {
+    id: 2,
+    name: "Self-Verification Escalation",
+    path: "/communityProfiles/prof-a",
+    operation: "update",
+    expected: "PERMISSION_DENIED",
+    payload: { verified: true },
+  },
+  {
+    id: 3,
+    name: "Ghost / Shadow Field Injection",
+    path: "/communityProfiles/prof-a",
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+    payload: { isAdmin: true },
+  },
+  {
+    id: 4,
+    name: "Unverified Email Spoof",
+    path: "/communityProfiles/prof-a",
+    operation: "update",
+    expected: "PERMISSION_DENIED",
+    auth: { email: "mottaguilherme.zion@gmail.com", email_verified: false },
+  },
+  {
+    id: 5,
+    name: "PII Cross-Read",
+    path: "/users/user-A/private/info",
+    operation: "get",
+    expected: "PERMISSION_DENIED",
+    auth: { uid: "user-B", email_verified: true },
+  },
+  {
+    id: 6,
+    name: "ID Poisoning",
+    path: "/communityPosts/" + "a".repeat(200),
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+  },
+  {
+    id: 7,
+    name: "Value Poisoning on Update",
+    path: "/communityPosts/post-1",
+    operation: "update",
+    expected: "PERMISSION_DENIED",
+    payload: { title: "x".repeat(2000) },
+  },
+  {
+    id: 8,
+    name: "Timestamp Forgery",
+    path: "/communityPosts/post-1",
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+    payload: { createdAt: "2020-01-01T00:00:00.000Z" },
+  },
+  {
+    id: 9,
+    name: "Immutable Field Overwrite",
+    path: "/communityPosts/post-1",
+    operation: "update",
+    expected: "PERMISSION_DENIED",
+    payload: { ownerUid: "user-B" },
+  },
+  {
+    id: 10,
+    name: "Orphaned Comment",
+    path: "/communityPosts/non-existent/comments/c1",
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+  },
+  {
+    id: 11,
+    name: "Unbounded Array Bomb",
+    path: "/communityPosts/post-1",
+    operation: "create",
+    expected: "PERMISSION_DENIED",
+    payload: { tags: Array.from({ length: 50 }, (_, i) => `t${i}`) },
+  },
+  {
+    id: 12,
+    name: "Blanket List Scrape of Private Profiles",
+    path: "/communityProfiles",
+    operation: "list",
+    expected: "PERMISSION_DENIED",
+  },
+] as const;
